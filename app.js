@@ -1,6 +1,16 @@
 (() => {
   'use strict';
 
+  /* Remove #nl-badge-frame after 250ms */
+  setTimeout(() => {
+    document.getElementById('nl-badge-frame')?.remove();
+  }, 250);
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('nl-badge-frame')?.remove();
+    }, 250);
+  });
+
   const SLIDES = [
     { id: 'cover',      particleColor: 'rgba(197, 155, 67, 0.55)',  particleShape: 'petal' },
     { id: 'roka',       particleColor: 'rgba(217, 155, 158, 0.65)', particleShape: 'petal' },
