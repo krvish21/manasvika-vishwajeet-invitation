@@ -456,12 +456,7 @@ body {
   align-items: center;
   justify-content: space-between;
   overflow: visible;
-  background: linear-gradient(
-    180deg,
-    rgba(250, 246, 238, 0.44) 0%,
-    rgba(250, 246, 238, 0.52) 55%,
-    rgba(250, 246, 238, 0.25) 100%
-  );
+  background: transparent;
 }
 
 /* Staggered Card Entrance Animations */
@@ -618,22 +613,12 @@ body {
   aspect-ratio: 1 / 1;
   overflow: hidden;
   position: relative;
-  border-top: 1px solid var(--gold-hairline);
+  border-top: none;
   background: transparent;
 }
 
 .event-scene-wrap--cover {
   aspect-ratio: 4 / 3.2;
-}
-
-.event-scene-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 36px;
-  background: linear-gradient(180deg, rgba(250, 246, 238, 0.55), transparent);
-  z-index: 1;
-  pointer-events: none;
 }
 
 .event-scene-img {
