@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0713">
+<meta name="description" content="A celebration of Manasvika & Vishwajeet — 24–26 January 2027, Parin Azur, Amritsar.">
+<title>Manasvika & Vishwajeet — The Wedding</title>
+<style>
+:root{--wine:#4b0715;--red:#760e25;--red2:#a51c38;--gold:#c9a45e;--gold2:#ead6a3;--ivory:#fff8e9;--ink:#39252a;--muted:#806b65;--line:#dfc99a;--serif:"Cormorant Garamond",Georgia,serif;--sans:system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#27040c;color:var(--ink);font-family:var(--serif);overflow-x:hidden}button,input,textarea{font:inherit}button{cursor:pointer}
+.site{width:min(100%,520px);margin:auto;background:var(--ivory);min-height:100vh;box-shadow:0 0 80px #0008;position:relative;overflow:hidden}
+.kicker{font:600 10px var(--sans);letter-spacing:.27em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,p{margin-top:0}h2{font-size:clamp(34px,9vw,48px);font-weight:500;line-height:1.02;margin-bottom:14px;color:var(--wine)}h3{font-size:25px;font-weight:500;margin-bottom:6px}.small{font:12px/1.7 var(--sans);letter-spacing:.03em;color:var(--muted)}.gold{color:var(--gold)}
+section{position:relative;padding:70px 25px;text-align:center}.ornament{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 22px;color:var(--gold)}.ornament:before,.ornament:after{content:"";height:1px;width:58px;background:linear-gradient(90deg,transparent,var(--gold))}.ornament:after{transform:scaleX(-1)}.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#e8d39b,#b78c46);color:#42101a;padding:13px 21px;border-radius:2px;font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 5px 18px #3c071522;transition:.25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.ghost{background:transparent;color:var(--gold2);border-color:#d4b875}
+#intro{height:100svh;min-height:620px;padding:0;background:radial-gradient(ellipse at 50% 45%,#9d263b 0,#5a0a1b 43%,#26030b 100%);color:var(--gold2);display:grid;place-items:center;isolation:isolate}
+#glitter{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-action:pan-y}
+.intro-copy{position:relative;z-index:6;text-align:center;padding:30px;transition:opacity 1s}.intro-copy .kicker{color:#e8d39b}.intro-copy h1{font-size:clamp(44px,12vw,68px);font-weight:500;line-height:.9;margin:22px 0;color:#f4dfad;text-shadow:0 2px 22px #ffcb7a55}.intro-copy p{font:11px var(--sans);letter-spacing:.14em;color:#f0dcae}.breath{font:italic 18px var(--serif);margin:32px 0 20px;color:#fff0cc}.intro-hint{font:10px var(--sans);letter-spacing:.12em;color:#d9b975}
+.curtain{position:absolute;z-index:4;top:0;bottom:0;width:53%;background:repeating-linear-gradient(90deg,#3c0612 0 10px,#650b20 13px 23px,#8b1730 28px 31px,#4b0715 40px 48px);box-shadow:inset 0 0 45px #180008,0 0 25px #160008;transition:transform 2.2s cubic-bezier(.7,0,.2,1)}.curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17000688,transparent 35%,#e55b6c22 55%,#16000688)}.curtain.left{left:0;border-right:4px solid #bd8b4d}.curtain.right{right:0;border-left:4px solid #bd8b4d}.opened .curtain.left{transform:translateX(-102%)}.opened .curtain.right{transform:translateX(102%)}.opened #glitter{opacity:0;pointer-events:none;transition:opacity 1.5s}.opened .intro-copy{opacity:0;pointer-events:none}
+.hero-reveal{position:absolute;inset:0;display:grid;place-items:center;padding:25px;background:radial-gradient(ellipse at 50% 43%,#f8dca0 0,#b96a46 20%,#641027 60%,#26030b 100%);text-align:center}.hero-inner{margin-top:20px}.couple-art{width:min(78%,340px);height:auto;filter:drop-shadow(0 15px 18px #21000888)}.hero-title{font-size:clamp(42px,11vw,64px);font-weight:500;line-height:.85;color:#fff0c7;text-shadow:0 3px 18px #2c0008;margin:15px 0}.hero-date{font:600 12px var(--sans);letter-spacing:.22em;color:#f1d99e}.hero-place{font:italic 18px var(--serif);color:#f7e5bc;margin-top:8px}
+#intro .skip{position:absolute;z-index:8;bottom:24px;left:50%;transform:translateX(-50%);white-space:nowrap;background:none;border:0;color:#f2dca7;font:10px var(--sans);letter-spacing:.12em;text-decoration:underline;text-underline-offset:5px}
+.audio{position:fixed;z-index:20;right:max(14px,calc((100vw - 520px)/2 + 14px));top:14px;border:1px solid #d7b66e;background:#4b0715dd;color:#f6e5bd;border-radius:50%;width:42px;height:42px;font-size:17px;backdrop-filter:blur(8px)}
+.satin{background:linear-gradient(145deg,#4b0715,#8d1831 48%,#4b0715);color:#f7e8c8}.satin h2{color:#f7e8c8}.envelope-wrap{margin:32px auto 0;max-width:340px;perspective:1000px}.envelope{height:190px;position:relative;background:#fff4d9;border:1px solid #d2b778;box-shadow:0 16px 35px #19000866;cursor:pointer;overflow:hidden}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#e7d4a9 50%,transparent 50.5%),linear-gradient(35deg,transparent 49.5%,#e7d4a9 50%,transparent 50.5%);z-index:2}.flap{position:absolute;z-index:3;top:0;left:0;width:100%;height:100%;background:linear-gradient(145deg,#fdf2d7,#e8d5aa);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform 1s;filter:drop-shadow(0 2px 2px #8c6b3a44)}.seal{position:absolute;z-index:4;top:47%;left:50%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e7bf70,#8c4a20);color:#fbe6ad;border:2px solid #f2d69a;font-size:18px;transition:opacity .5s}.letter{position:absolute;inset:15px 18px;background:#fffaf0;padding:18px 15px;text-align:left;font-size:15px;line-height:1.5;opacity:0;transform:translateY(28px);transition:1s;overflow:auto}.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}.envelope.open .letter{opacity:1;transform:translateY(0);transition-delay:.3s}.envelope.open{height:260px}
+.lace{background-color:#fff8e9;background-image:radial-gradient(circle at 1px 1px,#dfc99a 1px,transparent 1.6px);background-size:13px 13px}.lace>.inner{background:#fff8e9;padding:30px 18px;border:1px solid #dfc99a;outline:1px dashed #d6bd87;outline-offset:-8px}
+.calendar-shell{background:#f8edcf;border:1px solid #b88e4c;padding:17px;max-width:350px;margin:28px auto 0;box-shadow:0 10px 28px #5b301522}.cal-top{display:flex;align-items:center;justify-content:space-between;color:var(--wine);font-size:23px}.cal-top button{border:0;background:none;color:var(--wine);font-size:24px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:15px}.cal-grid span{font:10px var(--sans);padding:8px 0;color:#705b4a}.cal-grid .day{background:#fffaf0;border:1px solid #eadbb9;font-size:12px}.cal-grid .event-day{background:#7d1730;color:#fff1c7;border-color:#7d1730;border-radius:50%;font-weight:700}.cal-note{font:11px/1.6 var(--sans);color:#765e51;min-height:38px;margin:12px 0 15px}.timeline{max-width:360px;margin:30px auto 0;text-align:left}.event{display:grid;grid-template-columns:72px 1fr;gap:17px;position:relative;padding:0 0 27px}.event:not(:last-child):before{content:"";position:absolute;left:35px;top:38px;bottom:0;width:1px;background:#c9a45e}.event-date{border:1px solid var(--gold);background:#fffaf0;text-align:center;padding:9px 3px;color:var(--wine);height:62px}.event-date b{display:block;font-size:25px;line-height:1}.event-date small{font:9px var(--sans);letter-spacing:.1em}.event h3{font-size:22px;margin:0;color:var(--wine)}.event p{font:11px/1.6 var(--sans);color:var(--muted);margin:4px 0 0}
+.venue-art{height:220px;margin:28px -25px 26px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#e4a65a 0,#9c4b2c 20%,#2b0712 65%);}.venue-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 32px,#18040b66 33px 36px),linear-gradient(0deg,#16030b 0,transparent 60%)}.venue-art:after{content:"✦     ✧       ✦       ✧";position:absolute;top:20px;left:0;right:0;color:#f6d98c;letter-spacing:20px;font-size:18px;text-shadow:0 0 18px #ffc75e}.venue-hall{position:absolute;bottom:0;left:12%;right:12%;height:125px;border:8px solid #5c1823;border-bottom:0;border-radius:90px 90px 0 0;background:linear-gradient(90deg,#270710,#8e472b,#260710);box-shadow:0 0 50px #ffbc5b44}.venue-hall:after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:48%;height:105px;border-radius:60px 60px 0 0;background:linear-gradient(90deg,#280710,#e3a55a,#280710);border:4px solid #d4ad67;border-bottom:0}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.info-card{border:1px solid var(--line);padding:16px 10px;background:#fffaf0}.info-card b{display:block;color:var(--wine);font-size:19px;font-weight:500;margin-bottom:4px}.info-card span{font:10px/1.5 var(--sans);color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:28px 0 20px}.swatch{height:100px;display:flex;align-items:end;justify-content:center;padding:10px;color:white;font:10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 5px #000}.swatch:nth-child(1){background:repeating-linear-gradient(135deg,#7c1027 0 3px,#a72b46 4px 6px,#681022 7px 10px)}.swatch:nth-child(2){background:repeating-linear-gradient(90deg,#340817 0 8px,#571026 9px 15px,#260510 16px 20px)}.swatch:nth-child(3){background:radial-gradient(circle,#f3d27e 1px,transparent 2px),linear-gradient(135deg,#9a6b27,#4b1020);background-size:9px 9px,auto}.dress-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin-top:20px}.dress-cols h3{font-size:20px;color:var(--wine)}.dress-cols p{font:11px/1.7 var(--sans);color:var(--muted)}
+.notes{display:grid;gap:10px;margin-top:25px;text-align:left}.note{padding:16px 17px;border:1px solid var(--line);background:#fffaf0;font:12px/1.7 var(--sans);color:#725e55}.note b{display:block;font:19px var(--serif);color:var(--wine);margin-bottom:3px}
+.rsvp{background:linear-gradient(145deg,#4b0715,#781329 60%,#3b0611);color:#fff1d2}.rsvp h2{color:#fff1d2}.rsvp-form{text-align:left;max-width:370px;margin:28px auto 0}.field-label{display:block;font:10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e7cf9b;margin:17px 0 7px}.rsvp input[type=text],.rsvp textarea{width:100%;background:#fff9ed;border:1px solid #d7b66e;padding:13px;color:#44212a;outline:none;border-radius:0;font:14px var(--sans)}.rsvp textarea{min-height:85px;resize:vertical}.choice{display:flex;gap:10px;flex-wrap:wrap}.choice label,.checklist label{font:11px var(--sans);color:#f9e9c6;display:flex;align-items:center;gap:7px}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:9px}.rsvp input[type=checkbox],.rsvp input[type=radio]{accent-color:#d6b56e;width:15px;height:15px}.rsvp .btn{width:100%;margin-top:22px}.success{display:none;text-align:center;padding:24px 10px;color:#ffe9b7}.success.show{display:block}.success h3{font-size:30px}.footer{background:#26040c;color:#c8a76c;text-align:center;padding:30px 20px;font-size:18px}.footer small{display:block;font:9px var(--sans);letter-spacing:.2em;margin-top:10px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@media(min-width:600px){body{padding:20px 0}.site{border-radius:8px}.audio{right:calc((100vw - 520px)/2 + 14px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="site">
+<button class="audio" id="audioBtn" aria-label="Toggle background ambience" title="Toggle ambience">♫</button>
+<section id="intro">
+<canvas id="glitter"></canvas>
+<div class="hero-reveal">
+  <div class="hero-inner">
+    <div class="kicker">Together with their families</div>
+    <svg class="couple-art" viewBox="0 0 360 300" role="img" aria-label="Illustration of a couple dancing beneath a golden spotlight">
+      <defs><radialGradient id="halo"><stop stop-color="#fff0bb" stop-opacity=".95"/><stop offset="1" stop-color="#f0b85b" stop-opacity="0"/></radialGradient><linearGradient id="dress" x2="1" y2="1"><stop stop-color="#f5d9a0"/><stop offset="1" stop-color="#a97739"/></linearGradient></defs>
+      <ellipse cx="180" cy="148" rx="160" ry="145" fill="url(#halo)"/>
+      <path d="M164 102 Q120 130 126 206 Q132 255 83 280 Q160 300 206 270 Q235 235 211 184 Q206 137 190 108Z" fill="#8b1830" stroke="#f4d69a" stroke-width="3"/>
+      <path d="M176 113 Q217 126 228 177 Q236 218 282 265 Q229 286 194 256 Q161 224 157 174Z" fill="url(#dress)" stroke="#fff0c4" stroke-width="3"/>
+      <path d="M147 65 Q145 32 176 28 Q207 33 205 68 L199 102 Q181 119 158 101Z" fill="#e9b77d"/>
+      <path d="M144 63 Q136 15 181 14 Q222 20 209 75 Q200 45 178 45 Q160 57 144 63Z" fill="#231018"/>
+      <path d="M218 76 Q215 42 242 37 Q272 42 269 77 L263 104 Q245 118 226 101Z" fill="#b97750"/>
+      <path d="M216 70 Q213 24 250 24 Q280 30 274 76 Q263 48 241 49 Q231 58 216 70Z" fill="#171017"/>
+      <path d="M199 119 Q218 94 237 103 Q250 111 238 127 L215 150" fill="none" stroke="#e9b77d" stroke-width="12" stroke-linecap="round"/>
+      <path d="M165 121 Q142 108 129 125 Q121 138 140 148 L176 163" fill="none" stroke="#e9b77d" stroke-width="12" stroke-linecap="round"/>
+      <path d="M221 120 Q205 111 194 124" fill="none" stroke="#b97750" stroke-width="11" stroke-linecap="round"/>
+      <path d="M145 106 Q162 120 185 109" fill="none" stroke="#f6d99b" stroke-width="3"/>
+      <circle cx="158" cy="77" r="2.5" fill="#4b1d20"/><circle cx="250" cy="78" r="2.5" fill="#4b1d20"/>
+      <path d="M159 91 Q170 98 180 91 M239 92 Q250 100 260 91" fill="none" stroke="#9d4b42" stroke-width="2"/>
+      <path d="M91 280 Q180 265 282 265" fill="none" stroke="#e9c77d" stroke-width="2"/>
+      <g fill="#f6d99b"><circle cx="110" cy="95" r="3"/><circle cx="293" cy="117" r="2"/><circle cx="80" cy="170" r="2"/><circle cx="300" cy="205" r="3"/></g>
+    </svg>
+    <h1 class="hero-title">Manasvika<br><span style="font-size:.55em;font-style:italic">&amp;</span> Vishwajeet</h1>
+    <div class="hero-date">26 · 01 · 2027</div>
+    <div class="hero-place">Parin Azur · Amritsar</div>
+  </div>
+</div>
+<div class="curtain left"></div><div class="curtain right"></div>
+<div class="intro-copy">
+  <div class="kicker">A little magic, before the celebrations</div>
+  <h1>Manasvika<br>&amp; Vishwajeet</h1>
+  <p>INVITE YOU TO CELEBRATE THEIR WEDDING</p>
+  <div class="breath">Blow on the glitter—one gentle breath is enough.</div>
+  <div class="intro-hint">ALLOW MICROPHONE ACCESS OR TAP / SWIPE TO REVEAL</div>
+</div>
+<button class="skip" id="revealBtn">TAP TO OPEN THE INVITATION ✦</button>
+</section>
+
+<section class="satin">
+  <div class="kicker">A note from the heart</div><h2 class="reveal">A warm welcome</h2><div class="ornament">✧</div>
+  <p class="reveal" style="font-size:18px;line-height:1.55;max-width:340px;margin:0 auto">Some moments become memories. Some people become family. And some celebrations are made beautiful simply because you are there.</p>
+  <div class="envelope-wrap reveal"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open welcome letter">
+    <div class="flap"></div><div class="seal">M&amp;V</div>
+    <div class="letter"><b style="font-size:18px;color:#761329">Dear family and friends,</b><br><br>With hearts full of joy, we invite you to Amritsar to celebrate the beginning of our forever. Your love, blessings and presence will make these days truly unforgettable.<br><br>With love,<br><b>Manasvika &amp; Vishwajeet</b></div>
+  </div></div>
+  <p class="small" style="color:#e4cda0;margin-top:14px">TAP THE ENVELOPE TO OPEN YOUR NOTE</p>
+</section>
+
+<section class="lace">
+ <div class="inner">
+  <div class="kicker">Mark the moments</div><h2 class="reveal">Save the date</h2><div class="ornament">❧</div>
+  <p class="small">Turn the pages and find the days we’ll remember forever.</p>
+  <div class="calendar-shell reveal">
+    <div class="cal-top"><button id="prevMonth" aria-label="Previous month">‹</button><span id="monthTitle">June 2026</span><button id="nextMonth" aria-label="Next month">›</button></div>
+    <div class="cal-grid" id="calendarGrid"></div>
+    <div class="cal-note" id="calendarNote">16 June 2026 · Roka Ceremony</div>
+    <button class="btn" id="icsBtn">Add all events to my calendar</button>
+  </div>
+  <p class="small" style="margin-top:14px">Includes all five celebrations in one calendar file.</p>
+ </div>
+</section>
+
+<section>
+ <div class="kicker">Five chapters, one beautiful story</div><h2 class="reveal">The celebrations</h2><div class="ornament">✧</div>
+ <div class="timeline">
+  <div class="event reveal"><div class="event-date"><b>16</b><small>JUN · 2026</small></div><div><h3>Roka Ceremony</h3><p>Parin Azur, Amritsar</p></div></div>
+  <div class="event reveal"><div class="event-date"><b>24</b><small>JAN · 2027</small></div><div><h3>Mehendi</h3><p>Parin Azur, Amritsar</p></div></div>
+  <div class="event reveal"><div class="event-date"><b>25</b><small>JAN · 2027</small></div><div><h3>Haldi Ceremony</h3><p>Morning · Parin Azur, Amritsar</p></div></div>
+  <div class="event reveal"><div class="event-date"><b>25</b><small>JAN · 2027</small></div><div><h3>Engagement</h3><p>Evening · Parin Azur, Amritsar</p></div></div>
+  <div class="event reveal"><div class="event-date"><b>26</b><small>JAN · 2027</small></div><div><h3>The Wedding</h3><p>Parin Azur, Amritsar</p></div></div>
+ </div>
+</section>
+
+<section class="lace">
+ <div class="inner">
+  <div class="kicker">Where our story gathers</div><h2 class="reveal">The venue</h2>
+  <div class="venue-art reveal"><div class="venue-hall"></div></div>
+  <h3 style="font-size:28px;color:var(--wine)">Parin Azur</h3><p class="small">Amritsar, Punjab</p>
+  <a class="btn" style="display:inline-block;text-decoration:none;margin:12px 0 4px" href="https://www.google.com/maps/search/?api=1&query=Parin+Azur+Amritsar" target="_blank" rel="noopener">Get directions ↗</a>
+  <div class="info-grid">
+   <div class="info-card"><b>Valet parking</b><span>Parking assistance will be available at the venue.</span></div>
+   <div class="info-card"><b>Stay &amp; comfort</b><span>For accommodation details, please connect with the hosts.</span></div>
+  </div>
+  <p class="small">For travel or stay assistance, please reach out to the family.</p>
+ </div>
+</section>
+
+<section>
+ <div class="kicker">Dress for a little splendour</div><h2 class="reveal">The dress code</h2><div class="ornament">✧</div>
+ <p class="small">Think festive textures, heirloom details and a touch of shimmer.</p>
+ <div class="swatches reveal"><div class="swatch">Satin</div><div class="swatch">Velvet</div><div class="swatch">Sequins</div></div>
+ <div class="dress-cols">
+  <div><h3>For her</h3><p>Flowing festive suits, lehengas or sarees. Bring on the silk, zari, delicate embroidery and statement jewellery.</p></div>
+  <div><h3>For him</h3><p>Kurtas, bandhgalas or tailored festive looks. Rich fabrics, thoughtful details and classic footwear welcome.</p></div>
+ </div>
+ <p class="small" style="margin-top:20px">A palette of royal crimson, antique gold and warm ivory is always in season.</p>
+</section>
+
+<section class="lace">
+ <div class="inner">
+  <div class="kicker">A few little things</div><h2 class="reveal">Etiquette &amp; notes</h2><div class="ornament">❧</div>
+  <div class="notes">
+   <div class="note"><b>Come as you are</b>Bring your brightest smiles, warmest wishes and dancing shoes.</div>
+   <div class="note"><b>Be present</b>When the vows begin, we’d love for you to put your phones away and share the moment with us.</div>
+   <div class="note"><b>Celebrate with kindness</b>Every event is a chance to make memories together. Please follow the venue team’s guidance.</div>
+   <div class="note"><b>Need a hand?</b>For travel, stay or accessibility questions, please contact the family directly.</div>
+  </div>
+ </div>
+</section>
+
+<section class="rsvp">
+ <div class="kicker">Your presence is our present</div><h2 class="reveal">Will you join us?</h2><div class="ornament">✧</div>
+ <form class="rsvp-form" id="rsvpForm">
+  <label class="field-label" for="guestName">Your name</label><input id="guestName" type="text" placeholder="Enter your name" required>
+  <span class="field-label">Your reply</span>
+  <div class="choice"><label><input type="radio" name="attendance" value="Joyfully accepts" checked> Joyfully accepts</label><label><input type="radio" name="attendance" value="Regretfully declines"> Regretfully declines</label></div>
+  <span class="field-label">Which celebrations will you attend?</span>
+  <div class="checklist">
+   <label><input type="checkbox" value="Roka Ceremony"> Roka Ceremony</label>
+   <label><input type="checkbox" value="Mehendi"> Mehendi</label>
+   <label><input type="checkbox" value="Haldi Ceremony"> Haldi Ceremony</label>
+   <label><input type="checkbox" value="Engagement"> Engagement</label>
+   <label><input type="checkbox" value="The Wedding"> The Wedding</label>
+  </div>
+  <label class="field-label" for="guestNote">A note for the couple (optional)</label><textarea id="guestNote" placeholder="Write a little message..."></textarea>
+  <button class="btn" type="submit">Send my reply ✦</button>
+  <div class="success" id="success"><div style="font-size:34px">✧ ✨ ✧</div><h3>Thank you!</h3><p id="successText" class="small" style="color:#f0dcae">Your reply is ready to share with the couple.</p><button type="button" class="btn" id="copyReply">Copy my RSVP</button></div>
+  <p class="small" style="color:#e4cda0;margin-top:16px;text-align:center">This invitation currently prepares your reply on this device. Connect an RSVP service or provide a host email to receive submissions.</p>
+ </form>
+</section>
+<footer class="footer">With love, <i>Manasvika &amp; Vishwajeet</i><small>26 JANUARY 2027 · AMRITSAR</small></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const intro=$('#intro');
+function reveal(){intro.classList.add('opened');setTimeout(()=>{$('#revealBtn').style.opacity=0},400)}
+$('#revealBtn').addEventListener('click',reveal);
+let opened=false;
+const canvas=$('#glitter'),ctx=canvas.getContext('2d');let particles=[],w,h,raf,cleared=false;
+function resize(){const r=canvas.getBoundingClientRect();w=canvas.width=Math.floor(r.width*devicePixelRatio);h=canvas.height=Math.floor(r.height*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=r.width;h=r.height;particles=Array.from({length:230},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,a:Math.random()*6.28,s:Math.random()*1.2+.25}))}
+function draw(){ctx.clearRect(0,0,w,h);if(!cleared){particles.forEach(p=>{p.a+=.025;ctx.fillStyle=`rgba(247,211,132,${.35+.5*Math.abs(Math.sin(p.a))})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()})}raf=requestAnimationFrame(draw)}
+resize();draw();window.addEventListener('resize',resize);
+let gestureStart=null;canvas.addEventListener('pointerdown',e=>gestureStart={x:e.clientX,y:e.clientY});canvas.addEventListener('pointerup',e=>{if(gestureStart&&Math.hypot(e.clientX-gestureStart.x,e.clientY-gestureStart.y)>8){cleared=true;reveal()}gestureStart=null});
+let audioCtx=null,osc=null,gain=null,audioOn=false;
+$('#audioBtn').addEventListener('click',()=>{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('Audio ambience is not supported in this browser.');return}audioCtx=new AC();gain=audioCtx.createGain();gain.gain.value=0;gain.connect(audioCtx.destination);osc=audioCtx.createOscillator();osc.type='sine';osc.frequency.value=110;osc.connect(gain);osc.start()}audioCtx.resume();audioOn=!audioOn;gain.gain.setTargetAtTime(audioOn?.018:0,audioCtx.currentTime,.25);$('#audioBtn').textContent=audioOn?'◖':'♫';$('#audioBtn').title=audioOn?'Mute ambience':'Enable ambience'});
+// Optional microphone breath detection. Audio is analysed locally and never recorded or transmitted.
+async function enableBreath(){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();const src=ac.createMediaStreamSource(stream);const analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);const data=new Uint8Array(analyser.frequencyBinCount);let loud=0;function listen(){if(opened){stream.getTracks().forEach(t=>t.stop());ac.close();return}analyser.getByteFrequencyData(data);const avg=data.reduce((a,b)=>a+b,0)/data.length;if(avg>32)loud++;else loud=Math.max(0,loud-1);if(loud>12){cleared=true;reveal();stream.getTracks().forEach(t=>t.stop());ac.close();return}requestAnimationFrame(listen)}listen()}catch(e){/* Tap or swipe remains available if microphone permission is declined. */}}
+if(navigator.mediaDevices?.getUserMedia){$('#revealBtn').addEventListener('click',()=>{});setTimeout(()=>{if(!opened)enableBreath()},900)}
+$('#envelope').addEventListener('click',()=>$('#envelope').classList.toggle('open'));$('#envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#envelope').classList.toggle('open')}});
+const events=[
+ {name:'Roka Ceremony',date:'20260616',start:'100000',end:'180000',all:true,desc:'Roka Ceremony · Parin Azur, Amritsar'},
+ {name:'Mehendi',date:'20270124',start:'100000',end:'180000',all:true,desc:'Mehendi · Parin Azur, Amritsar'},
+ {name:'Haldi Ceremony',date:'20270125',start:'090000',end:'120000',desc:'Morning · Parin Azur, Amritsar'},
+ {name:'Engagement',date:'20270125',start:'180000',end:'210000',desc:'Evening · Parin Azur, Amritsar'},
+ {name:'The Wedding',date:'20270126',start:'100000',end:'230000',all:true,desc:'The Wedding · Parin Azur, Amritsar'}
+];
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];let shown=new Date(2026,5,1);
+function renderCalendar(){const y=shown.getFullYear(),m=shown.getMonth();$('#monthTitle').textContent=monthNames[m]+' '+y;const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();const grid=$('#calendarGrid');grid.innerHTML='';['S','M','T','W','T','F','S'].forEach(d=>{const s=document.createElement('span');s.textContent=d;grid.append(s)});for(let i=0;i<first;i++)grid.append(document.createElement('span'));for(let d=1;d<=count;d++){const s=document.createElement('span');s.className='day';s.textContent=d;const ev=events.find(e=>Number(e.date.slice(0,4))===y&&Number(e.date.slice(4,6))-1===m&&Number(e.date.slice(6))===d);if(ev){s.classList.add('event-day');s.title=ev.name;s.addEventListener('click',()=>$('#calendarNote').textContent=`${d} ${monthNames[m]} ${y} · ${ev.name}`)}grid.append(s)}}
+$('#prevMonth').onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);renderCalendar()};$('#nextMonth').onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+1,1);renderCalendar()};renderCalendar();
+function icsDate(e,end=false){if(e.all){const d=new Date(Date.UTC(+e.date.slice(0,4),+e.date.slice(4,6)-1,+e.date.slice(6)+(end?1:0)));return d.toISOString().slice(0,10).replaceAll('-','')}return e.date+'T'+(end?e.end:e.start)}
+function makeICS(){const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');let out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Manasvika and Vishwajeet//Wedding Invitation//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];events.forEach((e,i)=>{out.push('BEGIN:VEVENT','UID:manvish-'+e.date+'-'+i+'@wedding-invite','DTSTAMP:'+stamp);if(e.all){out.push('DTSTART;VALUE=DATE:'+icsDate(e),'DTEND;VALUE=DATE:'+icsDate(e,true))}else out.push('DTSTART;TZID=Asia/Kolkata:'+icsDate(e),'DTEND;TZID=Asia/Kolkata:'+icsDate(e,true));out.push('SUMMARY:'+e.name,'LOCATION:Parin Azur, Amritsar','DESCRIPTION:'+e.desc,'END:VEVENT')});out.push('END:VCALENDAR');return out.join('\r\n')}
+$('#icsBtn').onclick=()=>{const blob=new Blob([makeICS()],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Manasvika-Vishwajeet-Wedding-Events.ics';a.click();URL.revokeObjectURL(url)};
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+let replyText='';$('#rsvpForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#guestName').value.trim();const attendance=document.querySelector('input[name="attendance"]:checked').value;const selected=[...document.querySelectorAll('.checklist input:checked')].map(x=>x.value);const note=$('#guestNote').value.trim();replyText=`Wedding RSVP — Manasvika & Vishwajeet\nName: ${name}\nReply: ${attendance}\nEvents: ${selected.length?selected.join(', '):'Not specified'}\nNote: ${note||'—'}`;$('#successText').textContent=`Thank you, ${name}. Your reply has been prepared. Please copy it and share it with the hosts.`;$('#success').classList.add('show');$('#copyReply').textContent='Copy my RSVP';$('#success').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#copyReply').onclick=async()=>{try{await navigator.clipboard.writeText(replyText);$('#copyReply').textContent='Copied ✓'}catch(e){const t=document.createElement('textarea');t.value=replyText;document.body.append(t);t.select();document.execCommand('copy');t.remove();$('#copyReply').textContent='Copied ✓'}};
+</script>
+</body>
+</html>
