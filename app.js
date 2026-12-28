@@ -30,12 +30,21 @@
     sealGate.classList.add('is-opened');
     suiteShell.classList.remove('is-locked');
     spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 28);
+    preloadBackground(1);
   });
 
   beginBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     tossAndAdvance(1, 'left');
   });
+
+  function preloadBackground(slideIndex) {
+    const slide = SLIDES[(slideIndex + SLIDES.length) % SLIDES.length];
+    const bg = bgLayers.find((el) => el.dataset.bg === slide.id);
+    if (bg && !bg.src && bg.dataset.src) {
+      bg.src = bg.dataset.src;
+    }
+  }
 
   /* ---------------- Physical Deck State ---------------- */
   function applyDeckClasses() {
@@ -52,7 +61,15 @@
     });
 
     dots.forEach((dot, i) => dot.classList.toggle('is-active', i === currentIndex));
-    bgLayers.forEach((bg) => bg.classList.toggle('is-active', bg.dataset.bg === activeSlide.id));
+    bgLayers.forEach((bg) => {
+      const isMatch = bg.dataset.bg === activeSlide.id;
+      if (isMatch && !bg.src && bg.dataset.src) {
+        bg.src = bg.dataset.src;
+      }
+      bg.classList.toggle('is-active', isMatch);
+    });
+
+    preloadBackground(next1);
   }
 
   function setSlide(index, shouldBurst = true) {

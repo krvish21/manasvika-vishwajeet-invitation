@@ -17,14 +17,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-active-theme="cover">
-  <!-- Full-Viewport Living GIF Backdrop Layer (cross-fades per event) -->
+  <!-- Full-Viewport Living GIF Backdrop Layer (cross-fades & lazy-loads per event) -->
   <div class="stage-backdrop" aria-hidden="true">
     <img src="assets/Wedding_BG_GIF.gif" alt="" class="stage-bg is-active" data-bg="cover" />
-    <img src="assets/Roka_BG_GIF.gif" alt="" class="stage-bg" data-bg="roka" />
-    <img src="assets/Mehendi_BG_GIF.gif" alt="" class="stage-bg" data-bg="mehendi" />
-    <img src="assets/Haldi_BG_GIF.gif" alt="" class="stage-bg" data-bg="haldi" />
-    <img src="assets/Engagement_BG_GIF.gif" alt="" class="stage-bg" data-bg="engagement" />
-    <img src="assets/Wedding_BG_GIF.gif" alt="" class="stage-bg" data-bg="wedding" />
+    <img data-src="assets/Roka_BG_GIF.gif" alt="" class="stage-bg" data-bg="roka" />
+    <img data-src="assets/Mehendi_BG_GIF.gif" alt="" class="stage-bg" data-bg="mehendi" />
+    <img data-src="assets/Haldi_BG_GIF.gif" alt="" class="stage-bg" data-bg="haldi" />
+    <img data-src="assets/Engagement_BG_GIF.gif" alt="" class="stage-bg" data-bg="engagement" />
+    <img data-src="assets/Wedding_BG_GIF.gif" alt="" class="stage-bg" data-bg="wedding" />
     <div class="stage-veil"></div>
   </div>
 
@@ -115,7 +115,7 @@
               </button>
 
               <div class="event-scene-wrap event-scene-wrap--cover">
-                <img src="assets/couple.jpg" alt="Manasvika and Vishwajeet" class="event-scene-img" loading="eager" />
+                <img src="assets/couple-opt.jpg" alt="Manasvika and Vishwajeet" class="event-scene-img" loading="eager" decoding="async" />
               </div>
             </div>
           </div>
@@ -135,7 +135,7 @@
 
               <p class="card-eyebrow">The First Promise</p>
               <h2 class="event-title">The Roka</h2>
-              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-invite-line">Two families gather to bless a new beginning of love and togetherness</p>
               <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
 
               <div class="event-meta">
@@ -146,7 +146,7 @@
               </div>
 
               <div class="event-scene-wrap">
-                <img src="assets/Roka.png" alt="Manasvika and Vishwajeet in pastel blush Roka attire beneath a rose and diya arch" class="event-scene-img" loading="lazy" />
+                <img src="assets/Roka-opt.jpg" alt="Manasvika and Vishwajeet in pastel blush Roka attire beneath a rose and diya arch" class="event-scene-img" loading="eager" decoding="async" />
               </div>
             </div>
           </div>
@@ -166,7 +166,7 @@
 
               <p class="card-eyebrow">Henna &amp; Melodies</p>
               <h2 class="event-title">Mehendi</h2>
-              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-invite-line">Join us for an afternoon of intricate henna, folk songs, and joyful laughter</p>
               <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
 
               <div class="event-meta">
@@ -177,7 +177,7 @@
               </div>
 
               <div class="event-scene-wrap">
-                <img src="assets/Mehendi.png" alt="Manasvika and Vishwajeet in emerald and fuchsia Mehendi attire beneath a botanical arch" class="event-scene-img" loading="lazy" />
+                <img src="assets/Mehendi-opt.jpg" alt="Manasvika and Vishwajeet in emerald and fuchsia Mehendi attire beneath a botanical arch" class="event-scene-img" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -197,7 +197,7 @@
 
               <p class="card-eyebrow">Sunshine &amp; Marigolds</p>
               <h2 class="event-title">Haldi</h2>
-              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-invite-line">Come shower us in golden turmeric, marigold petals, and morning blessings</p>
               <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
 
               <div class="event-meta">
@@ -208,7 +208,7 @@
               </div>
 
               <div class="event-scene-wrap">
-                <img src="assets/Haldi.png" alt="Manasvika and Vishwajeet in marigold yellow Haldi attire beneath a floral arch" class="event-scene-img" loading="lazy" />
+                <img src="assets/Haldi-opt.jpg" alt="Manasvika and Vishwajeet in marigold yellow Haldi attire beneath a floral arch" class="event-scene-img" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -228,7 +228,7 @@
 
               <p class="card-eyebrow">An Evening Under the Stars</p>
               <h2 class="event-title">Engagement</h2>
-              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-invite-line">Raise a toast as we exchange rings and celebrate beneath the evening sky</p>
               <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
 
               <div class="event-meta">
@@ -239,7 +239,7 @@
               </div>
 
               <div class="event-scene-wrap">
-                <img src="assets/Engagement.png" alt="Manasvika and Vishwajeet in midnight blue Engagement attire beneath a starlit floral arch" class="event-scene-img" loading="lazy" />
+                <img src="assets/Engagement-opt.jpg" alt="Manasvika and Vishwajeet in midnight blue Engagement attire beneath a starlit floral arch" class="event-scene-img" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -259,7 +259,7 @@
 
               <p class="card-eyebrow">The Sacred Union</p>
               <h2 class="event-title">The Wedding</h2>
-              <p class="event-invite-line">Together with our families, we invite you to bless</p>
+              <p class="event-invite-line">Be part of our sacred pheras as we begin our forever hand in hand</p>
               <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
 
               <div class="event-meta">
@@ -270,7 +270,7 @@
               </div>
 
               <div class="event-scene-wrap">
-                <img src="assets/Wedding.png" alt="Manasvika and Vishwajeet in traditional Bengali-Punjabi wedding attire beneath a royal mandap arch" class="event-scene-img" loading="lazy" />
+                <img src="assets/Wedding-opt.jpg" alt="Manasvika and Vishwajeet in traditional Bengali-Punjabi wedding attire beneath a royal mandap arch" class="event-scene-img" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
