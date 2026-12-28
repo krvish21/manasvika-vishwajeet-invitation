@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="ivoryBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="100%" stop-color="#FAF6EE" />
+    </radialGradient>
+    <radialGradient id="fuchsiaWash" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#E84C88" />
+      <stop offset="100%" stop-color="#B31451" />
+    </radialGradient>
+    <radialGradient id="emeraldWash" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#358860" />
+      <stop offset="100%" stop-color="#1A583B" />
+    </radialGradient>
+    <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6C87A" />
+      <stop offset="50%" stop-color="#C59B43" />
+      <stop offset="100%" stop-color="#966F21" />
+    </linearGradient>
+    <linearGradient id="hennaCone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9A84E" />
+      <stop offset="100%" stop-color="#8A5A1A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Flat Warm Ivory Base -->
+  <rect width="400" height="400" fill="url(#ivoryBg)" />
+
+  <!-- Subtle Gold Mandala Halo -->
+  <circle cx="200" cy="200" r="142" fill="none" stroke="url(#goldLeaf)" stroke-width="1" stroke-dasharray="3 5" opacity="0.6" />
+  <circle cx="200" cy="200" r="126" fill="none" stroke="#2D6A4F" stroke-width="0.8" opacity="0.25" />
+
+  <!-- Emerald Botanical Leaves (Left & Right) -->
+  <g stroke="#231F1B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M115 260 C85 220, 80 175, 108 140 C125 170, 128 215, 115 260 Z" fill="url(#emeraldWash)" />
+    <path d="M108 140 C106 185, 110 225, 115 260" fill="none" stroke="#E6C87A" stroke-width="0.9" />
+
+    <path d="M285 260 C315 220, 320 175, 292 140 C275 170, 272 215, 285 260 Z" fill="url(#emeraldWash)" />
+    <path d="M292 140 C294 185, 290 225, 285 260" fill="none" stroke="#E6C87A" stroke-width="0.9" />
+
+    <path d="M142 290 C105 280, 82 252, 78 220 C108 232, 130 258, 142 290 Z" fill="url(#emeraldWash)" />
+    <path d="M258 290 C295 280, 318 252, 322 220 C292 232, 270 258, 258 290 Z" fill="url(#emeraldWash)" />
+  </g>
+
+  <!-- Fuchsia Bougainvillea Blossoms -->
+  <g stroke="#231F1B" stroke-width="1.2" stroke-linejoin="round">
+    <!-- Left Bloom -->
+    <g transform="translate(115, 132)">
+      <path d="M0 -22 C12 -22, 20 -10, 12 0 C22 6, 18 20, 6 16 C2 26, -14 24, -14 12 C-26 12, -26 -6, -14 -8 C-18 -20, -8 -24, 0 -22 Z" fill="url(#fuchsiaWash)" />
+      <circle cx="0" cy="0" r="4.5" fill="url(#goldLeaf)" />
+    </g>
+    <!-- Right Bloom -->
+    <g transform="translate(285, 132)">
+      <path d="M0 -22 C12 -22, 20 -10, 12 0 C22 6, 18 20, 6 16 C2 26, -14 24, -14 12 C-26 12, -26 -6, -14 -8 C-18 -20, -8 -24, 0 -22 Z" fill="url(#fuchsiaWash)" />
+      <circle cx="0" cy="0" r="4.5" fill="url(#goldLeaf)" />
+    </g>
+    <!-- Top Accent Buds -->
+    <circle cx="200" cy="78" r="9" fill="url(#fuchsiaWash)" />
+    <circle cx="176" cy="86" r="6" fill="url(#goldLeaf)" />
+    <circle cx="224" cy="86" r="6" fill="url(#goldLeaf)" />
+  </g>
+
+  <!-- Centerpiece: Graceful Hands with Intricate Henna Paisley -->
+  <g stroke="#231F1B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left & Right Palms Cupped Together -->
+    <path d="M168 308 L155 245 C142 224, 138 192, 148 164 C153 152, 162 154, 164 166 L168 196 L172 146 C174 134, 184 134, 186 146 L188 192 L194 140 C196 128, 206 128, 208 140 L210 192 L214 148 C216 136, 226 136, 227 148 L228 198 L236 168 C240 156, 250 158, 252 170 C258 198, 252 228, 238 248 L226 308 Z" fill="#F5D7C3" />
+
+    <!-- Gold & Fuchsia Bangles -->
+    <rect x="163" y="294" width="68" height="7" rx="3.5" fill="url(#goldLeaf)" />
+    <rect x="165" y="303" width="64" height="6" rx="3" fill="url(#fuchsiaWash)" />
+    <rect x="166" y="311" width="62" height="6" rx="3" fill="url(#goldLeaf)" />
+
+    <!-- Intricate Henna Paisley & Mandala on Palm -->
+    <g fill="none" stroke="#6B2D18" stroke-width="1.15">
+      <circle cx="198" cy="236" r="18" />
+      <circle cx="198" cy="236" r="10" />
+      <circle cx="198" cy="236" r="3.5" fill="#6B2D18" />
+      <path d="M198 214 C205 218, 205 224, 198 226 C191 224, 191 218, 198 214 Z" />
+      <path d="M198 258 C205 254, 205 248, 198 246 C191 248, 191 254, 198 258 Z" />
+      <path d="M176 236 C180 229, 186 229, 188 236 C186 243, 180 243, 176 236 Z" />
+      <path d="M220 236 C216 229, 210 229, 208 236 C210 243, 216 243, 220 236 Z" />
+      <!-- Fingertip Henna Caps -->
+      <path d="M150 165 Q156 174 163 166" fill="#6B2D18" opacity="0.75" />
+      <path d="M173 148 Q179 158 185 148" fill="#6B2D18" opacity="0.75" />
+      <path d="M195 142 Q201 152 207 142" fill="#6B2D18" opacity="0.75" />
+      <path d="M215 150 Q221 158 226 150" fill="#6B2D18" opacity="0.75" />
+    </g>
+  </g>
+
+  <!-- Ornate Brass Mehendi Cone Resting at Bottom Right -->
+  <g transform="translate(278, 286) rotate(-32)" stroke="#231F1B" stroke-width="1.2">
+    <path d="M0 -34 L12 18 L-12 18 Z" fill="url(#hennaCone)" />
+    <path d="M-12 18 Q0 24 12 18" fill="none" stroke="url(#goldLeaf)" stroke-width="2" />
+  </g>
+</svg>
