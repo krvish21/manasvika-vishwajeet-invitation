@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manasvika &amp; Vishwajeet — Wedding Invitation</title>
+  <meta name="description" content="Together with our families, we invite you to celebrate the Roka, Mehendi, Haldi, Engagement, and Wedding of Manasvika Arora and Vishwajeet Mandal." />
+
+  <meta property="og:title" content="Manasvika &amp; Vishwajeet — Wedding Invitation" />
+  <meta property="og:description" content="Roka · Mehendi · Haldi · Engagement · Wedding — June 2026 &amp; January 2027" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-active-theme="cover">
+  <!-- Full-Viewport Living GIF Backdrop Layer (cross-fades per event) -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <img src="assets/Wedding_BG_GIF.gif" alt="" class="stage-bg is-active" data-bg="cover" />
+    <img src="assets/Roka_BG_GIF.gif" alt="" class="stage-bg" data-bg="roka" />
+    <img src="assets/Mehendi_BG_GIF.gif" alt="" class="stage-bg" data-bg="mehendi" />
+    <img src="assets/Haldi_BG_GIF.gif" alt="" class="stage-bg" data-bg="haldi" />
+    <img src="assets/Engagement_BG_GIF.gif" alt="" class="stage-bg" data-bg="engagement" />
+    <img src="assets/Wedding_BG_GIF.gif" alt="" class="stage-bg" data-bg="wedding" />
+    <div class="stage-veil"></div>
+  </div>
+
+  <!-- Ambient Floating Petals & Gold Sparkles -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       Graceful Opening Screen
+       ======================================================================= -->
+  <div id="seal-gate" class="seal-gate" role="dialog" aria-modal="true" aria-label="Wedding Invitation">
+    <div class="seal-gate__scrim"></div>
+
+    <div class="seal-gate__card">
+      <div class="seal-gate__arch">
+        <div class="crest-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="crest-svg">
+            <defs>
+              <linearGradient id="goldGradGate" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DFBE6F" />
+                <stop offset="50%" stop-color="#B8892D" />
+                <stop offset="100%" stop-color="#E5C77A" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldGradGate)" stroke-width="1.2" />
+            <circle cx="60" cy="60" r="47" fill="none" stroke="url(#goldGradGate)" stroke-width="0.6" stroke-dasharray="2 3" />
+            <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="url(#goldGradGate)">M &amp; V</text>
+          </svg>
+        </div>
+
+        <p class="eyebrow">With Joy &amp; Blessings</p>
+        <h1 class="script-names">
+          <span>Manasvika</span>
+          <span class="script-amp">&amp;</span>
+          <span>Vishwajeet</span>
+        </h1>
+        <p class="gate-subtitle">Invite you to celebrate their union</p>
+        <p class="gate-dates">June 2026 &nbsp;·&nbsp; January 2027</p>
+
+        <button id="unseal-btn" class="wax-seal-btn" type="button" aria-label="Open invitation">
+          <span class="wax-seal__ring"></span>
+          <span class="wax-seal__core">
+            <span class="wax-seal__monogram">M&amp;V</span>
+            <span class="wax-seal__cta">Open</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Main Navigable Wedding Suite
+       ======================================================================= -->
+  <div id="suite-shell" class="suite-shell is-locked">
+    <!-- Centered Card Stage -->
+    <main class="stage-main">
+      <button type="button" id="prev-card-btn" class="side-nav side-nav--prev" aria-label="Previous celebration">
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+
+      <div id="cards-stage" class="cards-stage">
+
+        <!-- 0. WELCOME / COVER -->
+        <article class="suite-card is-current" data-event="cover" data-index="0">
+          <div class="suite-card__outer-frame" style="--card-gif: url('assets/Wedding_BG_GIF.gif')">
+            <div class="suite-card__inner-arch">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="crest-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+                  <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="currentColor">M &amp; V</text>
+                </svg>
+              </div>
+
+              <p class="card-eyebrow">Together Forever</p>
+
+              <h2 class="cover-names">
+                <span class="script-name">Manasvika Arora</span>
+                <span class="cover-with">with</span>
+                <span class="script-name">Vishwajeet Mandal</span>
+              </h2>
+
+              <p class="cover-note">
+                With joyful hearts, we invite you to share in our celebrations—from our intimate Roka to Mehendi, Haldi, Engagement, and our Wedding.
+              </p>
+
+              <button type="button" id="begin-journey-btn" class="btn-gold-solid">
+                Begin the Celebrations
+              </button>
+
+              <div class="event-scene-wrap event-scene-wrap--cover">
+                <img src="assets/couple.jpg" alt="Manasvika and Vishwajeet" class="event-scene-img" loading="eager" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1. ROKA -->
+        <article class="suite-card" data-event="roka" data-index="1">
+          <div class="suite-card__outer-frame" style="--card-gif: url('assets/Roka_BG_GIF.gif')">
+            <div class="suite-card__inner-arch">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="crest-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+                  <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="currentColor">M &amp; V</text>
+                </svg>
+              </div>
+
+              <p class="card-eyebrow">The First Promise</p>
+              <h2 class="event-title">The Roka</h2>
+              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
+
+              <div class="event-meta">
+                <div class="event-date-rule">
+                  <span class="event-day">Tuesday</span>
+                  <span class="event-date">16th June 2026</span>
+                </div>
+              </div>
+
+              <div class="event-scene-wrap">
+                <img src="assets/Roka.png" alt="Manasvika and Vishwajeet in pastel blush Roka attire beneath a rose and diya arch" class="event-scene-img" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. MEHENDI -->
+        <article class="suite-card" data-event="mehendi" data-index="2">
+          <div class="suite-card__outer-frame" style="--card-gif: url('assets/Mehendi_BG_GIF.gif')">
+            <div class="suite-card__inner-arch">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="crest-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+                  <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="currentColor">M &amp; V</text>
+                </svg>
+              </div>
+
+              <p class="card-eyebrow">Henna &amp; Melodies</p>
+              <h2 class="event-title">Mehendi</h2>
+              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
+
+              <div class="event-meta">
+                <div class="event-date-rule">
+                  <span class="event-day">Sunday</span>
+                  <span class="event-date">24th January 2027</span>
+                </div>
+              </div>
+
+              <div class="event-scene-wrap">
+                <img src="assets/Mehendi.png" alt="Manasvika and Vishwajeet in emerald and fuchsia Mehendi attire beneath a botanical arch" class="event-scene-img" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. HALDI -->
+        <article class="suite-card" data-event="haldi" data-index="3">
+          <div class="suite-card__outer-frame" style="--card-gif: url('assets/Haldi_BG_GIF.gif')">
+            <div class="suite-card__inner-arch">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="crest-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+                  <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="currentColor">M &amp; V</text>
+                </svg>
+              </div>
+
+              <p class="card-eyebrow">Sunshine &amp; Marigolds</p>
+              <h2 class="event-title">Haldi</h2>
+              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
+
+              <div class="event-meta">
+                <div class="event-date-rule">
+                  <span class="event-day">Monday · Morning</span>
+                  <span class="event-date">25th January 2027</span>
+                </div>
+              </div>
+
+              <div class="event-scene-wrap">
+                <img src="assets/Haldi.png" alt="Manasvika and Vishwajeet in marigold yellow Haldi attire beneath a floral arch" class="event-scene-img" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. ENGAGEMENT -->
+        <article class="suite-card" data-event="engagement" data-index="4">
+          <div class="suite-card__outer-frame" style="--card-gif: url('assets/Engagement_BG_GIF.gif')">
+            <div class="suite-card__inner-arch">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="crest-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+                  <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="currentColor">M &amp; V</text>
+                </svg>
+              </div>
+
+              <p class="card-eyebrow">An Evening Under the Stars</p>
+              <h2 class="event-title">Engagement</h2>
+              <p class="event-invite-line">Together with our families, we invite you to celebrate</p>
+              <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
+
+              <div class="event-meta">
+                <div class="event-date-rule">
+                  <span class="event-day">Monday · Evening</span>
+                  <span class="event-date">25th January 2027</span>
+                </div>
+              </div>
+
+              <div class="event-scene-wrap">
+                <img src="assets/Engagement.png" alt="Manasvika and Vishwajeet in midnight blue Engagement attire beneath a starlit floral arch" class="event-scene-img" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. WEDDING -->
+        <article class="suite-card" data-event="wedding" data-index="5">
+          <div class="suite-card__outer-frame" style="--card-gif: url('assets/Wedding_BG_GIF.gif')">
+            <div class="suite-card__inner-arch">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="crest-svg">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+                  <text x="60" y="66" text-anchor="middle" class="crest-letters" fill="currentColor">M &amp; V</text>
+                </svg>
+              </div>
+
+              <p class="card-eyebrow">The Sacred Union</p>
+              <h2 class="event-title">The Wedding</h2>
+              <p class="event-invite-line">Together with our families, we invite you to bless</p>
+              <p class="event-couple-line">Manasvika &amp; Vishwajeet</p>
+
+              <div class="event-meta">
+                <div class="event-date-rule">
+                  <span class="event-day">Tuesday</span>
+                  <span class="event-date">26th January 2027</span>
+                </div>
+              </div>
+
+              <div class="event-scene-wrap">
+                <img src="assets/Wedding.png" alt="Manasvika and Vishwajeet in traditional Bengali-Punjabi wedding attire beneath a royal mandap arch" class="event-scene-img" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <button type="button" id="next-card-btn" class="side-nav side-nav--next" aria-label="Next celebration">
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+    </main>
+
+    <!-- Graceful Bottom Progress Dots -->
+    <footer class="suite-footer">
+      <div class="progress-dots" id="progress-dots" aria-label="Celebration progress">
+        <button type="button" class="progress-dot is-active" data-index="0" aria-label="Welcome"></button>
+        <button type="button" class="progress-dot" data-index="1" aria-label="Roka"></button>
+        <button type="button" class="progress-dot" data-index="2" aria-label="Mehendi"></button>
+        <button type="button" class="progress-dot" data-index="3" aria-label="Haldi"></button>
+        <button type="button" class="progress-dot" data-index="4" aria-label="Engagement"></button>
+        <button type="button" class="progress-dot" data-index="5" aria-label="Wedding"></button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

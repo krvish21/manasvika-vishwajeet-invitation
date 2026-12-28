@@ -1,0 +1,731 @@
+/* ==========================================================================
+   Manasvika & Vishwajeet — Redesigned Living GIF Wedding Suite
+   Zero Technical Clutter | Graceful Animations | Unified Gold & Ivory Frame
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #FAF6EE;
+  --bg-card: #FFFDF9;
+  --ink-primary: #25201B;
+  --ink-muted: #62584C;
+  --gold-light: #E6C87A;
+  --gold-mid: #C59B43;
+  --gold-deep: #946D20;
+  --gold-hairline: rgba(197, 155, 67, 0.48);
+
+  --event-accent: #8B2226;
+  --event-accent-soft: rgba(197, 155, 67, 0.14);
+
+  --font-script: 'Alex Brush', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --card-max-width: 500px;
+  --card-radius: 22px;
+  --arch-radius-top: 220px;
+  --shadow-suite:
+    0 30px 70px -16px rgba(34, 24, 12, 0.28),
+    0 8px 24px -4px rgba(197, 155, 67, 0.20);
+
+  --mx: 50%;
+  --my: 30%;
+}
+
+/* Signature Per-Event Accent Themes */
+[data-event="cover"]      { --event-accent: #8B2226; --event-accent-soft: rgba(197, 155, 67, 0.16); }
+[data-event="roka"]       { --event-accent: #B76870; --event-accent-soft: rgba(232, 180, 184, 0.28); }
+[data-event="mehendi"]    { --event-accent: #1F6E4A; --event-accent-soft: rgba(31, 110, 74, 0.18); }
+[data-event="haldi"]      { --event-accent: #C98200; --event-accent-soft: rgba(244, 180, 26, 0.25); }
+[data-event="engagement"] { --event-accent: #1B2E52; --event-accent-soft: rgba(27, 46, 82, 0.16); }
+[data-event="wedding"]    { --event-accent: #8B2226; --event-accent-soft: rgba(158, 42, 43, 0.16); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Full-Viewport Living GIF Stage Backdrop
+   ========================================================================== */
+.stage-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s ease;
+}
+
+.stage-bg.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stage-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(250, 246, 238, 0.32) 0%, rgba(250, 246, 238, 0.62) 100%);
+  backdrop-filter: blur(2px);
+}
+
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   Graceful Opening Screen
+   ========================================================================== */
+.seal-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seal-gate.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.seal-gate__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 246, 238, 0.56);
+  backdrop-filter: blur(8px);
+}
+
+.seal-gate__card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 1.5px solid var(--gold-mid);
+  border-radius: var(--card-radius);
+  padding: 12px;
+  box-shadow: var(--shadow-suite);
+  animation: gateFloatIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.seal-gate__arch {
+  border: 1px solid var(--gold-hairline);
+  border-radius: 210px 210px 14px 14px;
+  padding: 2.5rem 1.75rem 2.4rem;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(230, 200, 122, 0.24), transparent 66%),
+    var(--bg-card);
+}
+
+@keyframes gateFloatIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.crest-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 0.7rem;
+}
+
+.crest-svg { width: 100%; height: 100%; display: block; }
+
+.crest-letters {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow, .card-eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.script-names {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 7vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.script-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold-mid);
+  margin: 0.1rem 0;
+}
+
+.gate-subtitle {
+  margin: 0.7rem 0 0.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--ink-muted);
+}
+
+.gate-dates {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.wax-seal-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wax-seal-btn:hover { transform: scale(1.06); }
+.wax-seal-btn:active { transform: scale(0.96); }
+
+.wax-seal__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-mid);
+  animation: slowSpin 24s linear infinite;
+}
+
+@keyframes slowSpin { to { transform: rotate(360deg); } }
+
+.wax-seal__core {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #DFBE6F 0%, #C59B43 55%, #8E681E 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.45),
+    inset 0 -4px 10px rgba(70, 48, 8, 0.45),
+    0 10px 24px rgba(142, 104, 30, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFDF8;
+  gap: 0.1rem;
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% { box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -4px 10px rgba(70,48,8,0.45), 0 10px 24px rgba(142,104,30,0.32); }
+  50% { box-shadow: inset 0 2px 6px rgba(255,255,255,0.55), inset 0 -4px 10px rgba(70,48,8,0.45), 0 14px 32px rgba(197,155,67,0.55); }
+}
+
+.wax-seal__monogram {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.wax-seal__cta {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gate-couple-preview {
+  width: calc(100% + 3rem);
+  margin: 1.25rem -1.5rem 0;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.gate-couple-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.95), transparent);
+  z-index: 1;
+}
+
+.gate-couple-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+/* ==========================================================================
+   Main Suite Shell
+   ========================================================================== */
+.suite-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: filter 0.7s ease;
+}
+
+.suite-shell.is-locked { filter: blur(4px); }
+
+/* ==========================================================================
+   Centered Card Stage & Side Chevrons
+   ========================================================================== */
+.stage-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.75rem 1.25rem 1rem;
+  perspective: 1400px;
+}
+
+.side-nav {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-mid);
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--gold-deep);
+  font-size: 1.65rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(45, 34, 18, 0.14);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.side-nav:hover {
+  background: var(--gold-mid);
+  color: #FFFDF8;
+  transform: scale(1.08);
+}
+
+.cards-stage {
+  width: 100%;
+  max-width: var(--card-max-width);
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.suite-card {
+  grid-area: 1 / 1;
+  width: 100%;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1.5px solid var(--gold-mid);
+  border-radius: var(--card-radius);
+  padding: 12px;
+  box-shadow: var(--shadow-suite);
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px) scale(0.88);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+/* Physical Deck Stacking: Top Card + Next Two Cards Peeking Underneath */
+.suite-card.is-current {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+  z-index: 4;
+  cursor: grab;
+}
+
+.suite-card.is-current.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.suite-card.is-next-1 {
+  opacity: 0.92;
+  transform: translate3d(0, 12px, 0) scale(0.955);
+  z-index: 3;
+}
+
+.suite-card.is-next-2 {
+  opacity: 0.72;
+  transform: translate3d(0, 23px, 0) scale(0.91);
+  z-index: 2;
+}
+
+.suite-card.is-leaving-left {
+  opacity: 0;
+  transform: translate3d(-120vw, 24px, 0) rotate(-18deg);
+  z-index: 5;
+  transition:
+    opacity 0.42s ease-out,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.suite-card.is-leaving-right {
+  opacity: 0;
+  transform: translate3d(120vw, 24px, 0) rotate(18deg);
+  z-index: 5;
+  transition:
+    opacity 0.42s ease-out,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.suite-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(230, 200, 122, 0.24), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.suite-card:hover::after { opacity: 1; }
+
+/* Card Frame Echoes Event GIF Softly Around the Arch */
+.suite-card__outer-frame {
+  border: 1px solid var(--gold-hairline);
+  border-radius: 14px;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 249, 0.72), rgba(255, 253, 249, 0.82)),
+    var(--card-gif);
+  background-size: cover;
+  background-position: center;
+}
+
+.suite-card__inner-arch {
+  border: 1.25px solid var(--gold-mid);
+  border-radius: var(--arch-radius-top) var(--arch-radius-top) 10px 10px;
+  padding: 2.1rem 1.5rem 0;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.90) 0%,
+    rgba(255, 253, 249, 0.94) 55%,
+    rgba(250, 246, 238, 0.98) 100%
+  );
+}
+
+/* Staggered Card Entrance Animations */
+.suite-card.is-current .card-crest { animation: crestEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.suite-card.is-current .card-eyebrow,
+.suite-card.is-current .event-title,
+.suite-card.is-current .cover-names { animation: glideUp 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.suite-card.is-current .event-invite-line,
+.suite-card.is-current .event-couple-line,
+.suite-card.is-current .cover-note { animation: glideUp 0.65s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.suite-card.is-current .event-meta,
+.suite-card.is-current .btn-gold-solid { animation: glideUp 0.65s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes crestEntrance {
+  from { opacity: 0; transform: scale(0.72) rotate(-22deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes glideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-crest {
+  width: 50px;
+  height: 50px;
+  color: var(--gold-mid);
+  margin-bottom: 0.65rem;
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-crest:hover { transform: scale(1.12) rotate(12deg); }
+
+.cover-names {
+  margin: 0.15rem 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+}
+
+.script-name {
+  font-family: var(--font-script);
+  font-size: clamp(2.25rem, 5.8vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink-primary);
+}
+
+.cover-with {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-deep);
+}
+
+.cover-note {
+  margin: 0 0 1.2rem;
+  max-width: 36ch;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.btn-gold-solid {
+  border: 1px solid var(--gold-deep);
+  background: linear-gradient(135deg, #D5B15B 0%, #B4862C 100%);
+  color: #FFFDF8;
+  padding: 0.68rem 1.45rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(180, 134, 44, 0.24);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(180, 134, 44, 0.36);
+}
+
+.event-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 6.2vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--event-accent);
+}
+
+.event-invite-line {
+  margin: 0.35rem 0 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.event-couple-line {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.42rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.event-meta {
+  width: 100%;
+  max-width: 280px;
+  margin-bottom: 0.4rem;
+}
+
+.event-date-rule {
+  border-top: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid var(--gold-hairline);
+  padding: 0.6rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.event-day {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--event-accent);
+}
+
+.event-date {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.event-scene-wrap {
+  width: calc(100% + 3rem);
+  margin: 1rem -1.5rem 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid var(--gold-hairline);
+  background: var(--bg-ivory);
+}
+
+.event-scene-wrap--cover {
+  aspect-ratio: 4 / 3.2;
+}
+
+.event-scene-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(250, 246, 238, 0.94), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.event-scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.suite-card:hover .event-scene-img { transform: scale(1.03); }
+
+/* ==========================================================================
+   Graceful Bottom Progress Dots
+   ========================================================================== */
+.suite-footer {
+  padding: 0.85rem 1.25rem 1.65rem;
+  display: flex;
+  justify-content: center;
+}
+
+.progress-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid var(--gold-hairline);
+  backdrop-filter: blur(8px);
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(197, 155, 67, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.progress-dot.is-active {
+  width: 24px;
+  background: var(--gold-mid);
+}
+
+@media (max-width: 720px) {
+  .stage-main {
+    padding: 1rem 0.75rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .side-nav {
+    display: none;
+  }
+
+  .suite-card__inner-arch {
+    padding: 1.8rem 1.15rem 0;
+  }
+
+  .event-scene-wrap {
+    width: calc(100% + 2.3rem);
+    margin-left: -1.15rem;
+    margin-right: -1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
