@@ -57,12 +57,17 @@
   }
 
   /* ---------------- Physical Deck State ---------------- */
-  function applyDeckClasses() {
+  function applyDeckClasses(skipAnimation = false) {
     const len = SLIDES.length;
     const next1 = (currentIndex + 1) % len;
     const next2 = (currentIndex + 2) % len;
 
     cards.forEach((card, i) => {
+      if (skipAnimation && i === currentIndex) {
+        card.classList.add('is-current');
+        card.style.transform = '';
+        return;
+      }
       card.classList.remove('is-current', 'is-next-1', 'is-next-2', 'is-dragging');
       card.style.transform = '';
       if (i === currentIndex) card.classList.add('is-current');
@@ -97,7 +102,6 @@
   function tossAndAdvance(step, direction = 'left') {
     const leavingCard = cards[currentIndex];
     const leaveClass = direction === 'right' ? 'is-leaving-right' : 'is-leaving-left';
-    cardsStage?.classList.add('is-swiping');
     leavingCard.classList.remove('is-current', 'is-dragging');
     leavingCard.style.transform = '';
     leavingCard.classList.add(leaveClass);
@@ -106,7 +110,6 @@
 
     setTimeout(() => {
       leavingCard.classList.remove(leaveClass);
-      cardsStage?.classList.remove('is-swiping');
     }, 450);
   }
 
@@ -156,7 +159,6 @@
         isHorizontalSwipe = Math.abs(dx) >= Math.abs(dy);
         if (isHorizontalSwipe) {
           activeCard.classList.add('is-dragging');
-          cardsStage?.classList.add('is-swiping');
         } else {
           isDragging = false;
           activeCard = null;
@@ -179,7 +181,6 @@
     const velocity = Math.abs(dx) / elapsed;
 
     activeCard.classList.remove('is-dragging');
-    cardsStage?.classList.remove('is-swiping');
 
     if (isHorizontalSwipe && (Math.abs(dx) > 72 || (Math.abs(dx) > 32 && velocity > 0.42))) {
       const dir = dx < 0 ? 'left' : 'right';
